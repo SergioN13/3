@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Almoxarifado - Controle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="home">
+    <div class="container home-container">
+        <header class="home-header">
+            <h1>Almoxarifado — Controle de Materiais</h1>
+            <p class="muted">Escolha abaixo o que deseja gerenciar:</p>
+        </header>
+
+        <nav class="menu-links">
+            <a href="agua.html" class="btn-menu agua">💧 Controle de Água</a>
+            <a href="material.html" class="btn-menu material">📦 Controle de Materiais</a>
+        </nav>
+
+        <footer class="home-footer">
+            Desenvolvido por VC NASCIMENTO para o controle rápido do Almoxarifado.
+        </footer>
+    </div>
+</body>
+
+<style>
+    /* Reset básico */
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body.home {
+        background: linear-gradient(to bottom right, #f0f4f8, #d9e2ec);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    
+    .container.home-container {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .home-header h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 2rem;
+    }
+    
+    .home-header p.muted {
+        color: #777;
+        margin-bottom: 30px;
+        font-size: 1rem;
+    }
+    
+    .menu-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .btn-menu {
+        text-decoration: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        /* deixa em formato de balão */
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-menu:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    /* Cores padrão para cada botão */
+    
+    .btn-menu.agua {
+        background-color: #1E90FF;
+        /* azul */
+    }
+    
+    .btn-menu.material {
+        background-color: #32CD32;
+        /* verde */
+    }
+    
+    .home-footer {
+        margin-top: 40px;
+        color: #555;
+        font-size: 0.9rem;
+    }
+</style>
+
+</html>

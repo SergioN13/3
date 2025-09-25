@@ -1,0 +1,256 @@
+/* RESET simples */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; 
+}
+body { 
+  background: #f5f7fb; 
+  color: #16324f; 
+  padding: 18px; 
+}
+.container { 
+  max-width: 1100px; 
+  margin: 0 auto; 
+  background: #fff; 
+  border-radius: 12px; 
+  padding: 20px; 
+  box-shadow: 0 6px 18px rgba(22,50,79,0.06); 
+}
+header { 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  gap:16px; 
+  margin-bottom:18px; 
+}
+header h1 { font-size:1.25rem; color:#103049; }
+.flex { display:flex; gap:12px; align-items:center; }
+.col { display:flex; flex-direction:column; gap:8px; }
+
+/* Form */
+form { 
+  display:grid; 
+  grid-template-columns: repeat(4, 1fr); /* atualizado para 4 colunas */
+  gap:12px; 
+  margin-bottom:16px; 
+}
+form .full { grid-column: 1 / -1; }
+label { font-size:0.85rem; color:#234d66; }
+input[type="text"], input[type="number"], select {
+  padding:8px 10px; 
+  border:1px solid #d7e2ee; 
+  border-radius:8px; 
+  background:#fbfdff;
+  font-size:0.95rem; 
+  color:#0f2b3f;
+}
+.row { display:flex; gap:8px; }
+
+/* Buttons */
+button { 
+  padding:10px 12px; 
+  border: none; 
+  border-radius:10px; 
+  cursor:pointer; 
+  font-weight:600; 
+}
+.btn-primary { 
+  background: linear-gradient(180deg,#2f8fd1,#1e6fb1); 
+  color:#fff; 
+  box-shadow: 0 6px 14px rgba(47,143,209,0.18); 
+}
+.btn-ghost { 
+  background:transparent; 
+  border:1px solid #496852; 
+  color:#103049; 
+}
+.btn-danger { 
+  background: linear-gradient(180deg,#ff7b7b,#ff5a5a); 
+  color:#fff; 
+}
+
+/* Cards */
+.cards { 
+  display:grid; 
+  grid-template-columns: repeat(3,1fr); 
+  gap:12px; 
+  margin-bottom:16px; 
+}
+.card { 
+  background: #fbfeff; 
+  padding:12px; 
+  border-radius:10px; 
+  border:1px solid #eef6fb; 
+  min-height:72px; 
+}
+.card h3 { font-size:0.9rem; color:#1b3b50; margin-bottom:6px; }
+.big { font-size:1.5rem; font-weight:700; color:#0f2b3f; }
+
+/* Tabela */
+.table-wrap { overflow:auto; margin-bottom:16px; }
+table { width:100%; border-collapse:collapse; min-width:900px; }
+th, td { 
+  text-align:left; 
+  padding:10px 12px; 
+  border-bottom:1px solid #eef4f9; 
+  font-size:0.92rem; 
+}
+th { 
+  background: #f3fbff; 
+  color:#1a3b50; 
+  position:sticky; 
+  top:0; 
+  z-index:1; 
+}
+.actions button { margin-right:6px; }
+
+/* Mobile */
+@media (max-width:900px) {
+  form { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  header { flex-direction:column; align-items:flex-start; gap:8px; }
+  .table-wrap table { min-width:600px; }
+}
+
+/* Visual helpers */
+.muted { color:#556f86; font-size:0.88rem; }
+.pill { 
+  display:inline-block; 
+  padding:6px 8px; 
+  border-radius:999px; 
+  background:#ebf6ff; 
+  color:#1b5e8c; 
+  font-weight:600; 
+  font-size:0.85rem; 
+}
+.highlight { color:#0b5928; }
+.empty { 
+  padding:14px; 
+  text-align:center; 
+  color:#5b6f82; 
+  background:#fbfdff; 
+  border-radius:8px; 
+  border:1px dashed #e2eef8; 
+}
+footer { margin-top:12px; font-size:0.85rem; color:#5b6f82; }
+.estoque-config { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+
+.bx-pl { 
+  background:#007e43; 
+  border:1px solid #039e2c; 
+  color:#ffffff; 
+}
+
+/* Tema alternativo para Materiais */
+body.material-theme {
+  background: #f8fdf8;
+  color: #143218;
+}
+
+body.material-theme .btn-primary {
+  background: linear-gradient(180deg,#28a745,#1e7e34);
+  box-shadow: 0 6px 14px rgba(40,167,69,0.18);
+}
+
+body.material-theme .pill {
+  background:#e7f9ed;
+  color:#1d6b34;
+}
+
+body.material-theme th {
+  background:#ecf9f0;
+  color:#1a3b2a;
+}
+
+#menu-links{
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ======== Estilos específicos para a página de Materiais ======== */
+body.material-theme .estoque-config {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, rgba(40,167,69,0.04), rgba(40,167,69,0.02));
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(30,126,52,0.06);
+}
+
+/* Inputs dentro do painel de cadastro */
+body.material-theme .estoque-config input[type="text"],
+body.material-theme .estoque-config input[type="number"],
+body.material-theme .estoque-config select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d7e2ee;
+  background: #ffffff;
+  font-size: 0.95rem;
+  color: #0f2b3f;
+  min-height: 42px;
+}
+
+/* Tamanhos práticos */
+#novoMaterial { min-width: 220px; max-width: 320px; flex: 1 1 220px; }
+#estoqueMaterial { width: 120px; flex: 0 0 120px; }
+#addMaterialBtn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Estilo do select de materiais no formulário */
+#material {
+  min-width: 220px;
+  max-width: 420px;
+  width: 100%;
+  appearance: none; /* remove seta padrão em alguns navegadores */
+  background-image: linear-gradient(45deg, transparent 50%, rgba(0,0,0,0.15) 50%),
+                    linear-gradient(135deg, rgba(0,0,0,0.15) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+/* Badge pequeno para indicar quantos materiais cadastrados (usado no pill) */
+body.material-theme .pill {
+  background: #e7f9ed;
+  color: #1d6b34;
+  font-weight: 700;
+}
+
+/* Ajustes na tabela para mostrar a coluna Material com boa largura */
+table th:nth-child(2),
+table td:nth-child(2) {
+  min-width: 160px;
+  max-width: 260px;
+  word-break: break-word;
+}
+
+/* Botões dentro do painel ficam alinhados */
+.estoque-config button { height: 42px; }
+
+/* Pequenas melhorias visuais para o card de estoque */
+body.material-theme .card .big.highlight {
+  color: #0b5928;
+}
+
+/* Mobile: empilha os controles do painel de materiais */
+@media (max-width: 900px) {
+  body.material-theme .estoque-config {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #estoqueMaterial { width: 100%; flex: 1 1 auto; }
+  #addMaterialBtn { width: 100%; }
+  #novoMaterial { width: 100%; }
+  #material { width: 100%; }
+}

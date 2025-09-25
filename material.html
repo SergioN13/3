@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Controle de Saídas - Materiais</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+</head>
+
+<body class="material-theme">
+    <div class="container">
+        <header>
+            <div>
+                <h1>Controle de Saídas — Materiais</h1>
+                <div class="muted">Registre saídas, acompanhe estoque e relatórios.</div>
+            </div>
+            <div class="flex">
+                <div class="pill" id="stock-pill">Estoque total: 0</div>
+            </div>
+        </header>
+
+        <div class="estoque-config">
+            <input id="novoMaterial" type="text" placeholder="Nome do material" />
+            <input id="estoqueMaterial" type="number" min="0" placeholder="Estoque inicial" />
+            <button id="addMaterialBtn" class="btn-primary">Adicionar Material</button>
+            <button id="resetDataBtn" class="btn-danger">Resetar Dados</button>
+        </div>
+
+        <form id="saidaForm" autocomplete="off">
+            <div class="col">
+                <label for="material">Material *</label>
+                <select id="material" required></select>
+            </div>
+            <div class="col">
+                <label for="secao">Seção (para onde foi) *</label>
+                <input id="secao" type="text" placeholder="Ex: Almoxarifado, Cozinha, RH" required />
+            </div>
+            <div class="col">
+                <label for="nome">Nome de quem retirou *</label>
+                <input id="nome" type="text" placeholder="Nome completo" required />
+            </div>
+            <div class="col">
+                <label for="protocolo">Nº de Protocolo *</label>
+                <input id="protocolo" type="text" placeholder="2025/000001" required />
+            </div>
+            <div class="col">
+                <label for="contrato">Nº do Contrato *</label>
+                <input id="contrato" type="text" placeholder="Ex: 123/2025" required />
+            </div>
+            <div class="col">
+                <label for="quantidade">Quantidade retirada *</label>
+                <input id="quantidade" type="number" min="1" placeholder="1" required />
+            </div>
+            <div class="full row" style="justify-content:flex-end;">
+                <button type="button" class="btn-ghost" id="limparBtn" onclick="document.getElementById('saidaForm').reset();">Limpar</button>
+                <button type="submit" class="btn-primary">Registrar Saída</button>
+            </div>
+        </form>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total retirado no mês</h3>
+                <div class="big" id="totalMes">0</div>
+            </div>
+            <div class="card">
+                <h3>Estoque atual</h3>
+                <div class="big highlight" id="estoqueAtual">0</div>
+            </div>
+            <div class="card">
+                <h3>Seções (mês atual)</h3>
+                <div id="resumoSecoes" class="muted">Nenhum registro ainda</div>
+            </div>
+        </div>
+
+        <div style="margin-bottom:12px; display:flex; gap:8px;">
+            <button id="copyBtn" class="btn-primary">Copiar Registros</button>
+            <button id="downloadBtn" class="bx-pl">Baixar Planilha</button>
+        </div>
+
+        <div class="table-wrap">
+            <table id="tabelaRegistros">
+                <thead>
+                    <tr>
+                        <th>Data / Hora</th>
+                        <th>Material</th>
+                        <th>Seção</th>
+                        <th>Quem retirou</th>
+                        <th>Nº Protocolo</th>
+                        <th>Contrato</th>
+                        <th>Quantidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyRegistros"></tbody>
+            </table>
+        </div>
+
+        <div id="emptyMsg" class="empty" style="display:none;">Nenhuma saída registrada ainda.</div>
+        <footer>
+            Desenvolvido para controle rápido do almoxarifado — dados salvos no LocalStorage do navegador.
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
